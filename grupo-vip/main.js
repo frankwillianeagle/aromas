@@ -1,7 +1,7 @@
 /* ===== Boutique de Aromas · Grupo VIP ===== */
 
 // >>> Troque pelo link de convite do grupo no WhatsApp <<<
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/SEU-LINK-AQUI";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/FApgHosUHZuKWNgMAVgNLd";
 
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -79,16 +79,11 @@
         <!-- campo invisível contra robôs -->
         <input class="hp" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <label class="check">
-          <input name="aceite" type="checkbox" required>
-          <span>Aceito receber contato da Boutique de Aromas Jaraguá do Sul pelo WhatsApp sobre o meu presente e ofertas.</span>
-        </label>
-        <em class="field__err field__err--check">Marque para continuar.</em>
-
         <button class="btn btn--gold js-submit" type="submit">
           <span class="btn__label">Liberar minha raspadinha</span>
           <span class="btn__spin" aria-hidden="true"></span>
         </button>
+        <p class="form__dup js-dup" role="alert" hidden>Este WhatsApp já participou da raspadinha 🎄 Cada pessoa participa uma vez. Se você já tem o cupom, é só levar à loja.</p>
         <p class="form__safe">🔒 Seus dados ficam só com a loja. Nada de spam.</p>
       </form>
     </div>
@@ -136,7 +131,6 @@
         <div class="coupon__code">
           <small>Código</small>
           <strong class="js-code">NATAL-•••••</strong>
-          <button class="copy js-copy-code" type="button">Copiar</button>
         </div>
         <ul class="coupon__info">
           <li>📍 Av. Mal. Deodoro da Fonseca, 51 · Centro · Jaraguá do Sul</li>

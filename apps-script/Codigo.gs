@@ -50,14 +50,14 @@ function doPost(e) {
       const sh = aba();
       const ultima = sh.getLastRow();
 
-      // WhatsApp que já participou: devolve o cupom existente (1 cupom por pessoa)
+      // WhatsApp que já participou: bloqueia (1 participação por pessoa).
+      // Compara DDD + 8 últimos dígitos: (47) 99999-8888 e (47) 9999-8888 contam como o mesmo.
+      const chave = (n) => { const x = String(n).replace(/\D/g, ""); return x.slice(0, 2) + x.slice(-8); };
       if (ultima > 1) {
         const fones = sh.getRange(2, 3, ultima - 1, 1).getDisplayValues();
+        const alvo = chave(whats);
         for (let i = 0; i < fones.length; i++) {
-          if (fones[i][0].replace(/\D/g, "") === whats) {
-            const existente = sh.getRange(i + 2, 5).getDisplayValue();
-            return json({ ok: true, duplicado: true, cupom: existente });
-          }
+          if (chave(fones[i][0]) === alvo) return json({ ok: true, duplicado: true });
         }
       }
 

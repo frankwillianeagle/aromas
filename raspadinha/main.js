@@ -50,9 +50,9 @@
     if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
     phone.value = v;
     phone.closest(".field").classList.remove("is-err");
+    $(".js-dup").hidden = true;
   });
   form.nome.addEventListener("input", () => form.nome.closest(".field").classList.remove("is-err"));
-  form.aceite.addEventListener("change", () => $(".field__err--check").classList.remove("is-on"));
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -61,7 +61,6 @@
     let ok = true;
     if (nome.length < 2) { form.nome.closest(".field").classList.add("is-err"); ok = false; }
     if (!/^\d{2}9?\d{8}$/.test(digits)) { phone.closest(".field").classList.add("is-err"); ok = false; }
-    if (!form.aceite.checked) { $(".field__err--check").classList.add("is-on"); ok = false; }
     if (!ok) return;
 
     const btn = $(".js-submit");
@@ -74,9 +73,18 @@
     // Robô preencheu o campo invisível: segue o fluxo sem gravar nada
     if (form.empresa.value) { btn.classList.remove("is-loading"); goTo(2); return; }
 
-    track("Lead", { content_name: "Raspadinha de Natal" });
-    await sendLead();
+    const res = await sendLead();
     btn.classList.remove("is-loading");
+    $(".btn__label", btn).textContent = "Liberar minha raspadinha";
+    if (res && res.duplicado) {
+      // WhatsApp já cadastrado: não deixa participar de novo
+      state = {};
+      localStorage.removeItem(KEY);
+      $(".js-dup").hidden = false;
+      phone.focus();
+      return;
+    }
+    track("Lead", { content_name: "Raspadinha de Natal" });
     goTo(2);
   });
 
@@ -109,11 +117,16 @@
       const res = await fetch(CFG.SCRIPT_URL, { method: "POST", body: JSON.stringify(payload), signal: ctrl.signal });
       clearTimeout(t);
       const data = await res.json();
-      if (data.ok) {
+      if (data.ok && !data.duplicado) {
         state.sent = true;
-        if (data.cupom) state.code = data.cupom; // WhatsApp repetido: devolve o cupom que já existia
         save();
+      } else if (data.duplicado && state.retry) {
+        // Reenvio de quem já foi gravado (a resposta anterior se perdeu): só marca como enviado
+        state.sent = true;
+        save();
+        return { ok: true };
       }
+      return data;
     } catch (err) {
       console.warn("[raspadinha] Falha ao enviar, vou tentar de novo depois.", err);
     }
@@ -205,12 +218,6 @@
     $(".js-coupon-name").textContent = state.nome;
     if (!reduce) setTimeout(() => confettiBurst(0.5), 300);
   }
-  $(".js-copy-code").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(state.code); } catch { /* sem permissão */ }
-    e.currentTarget.textContent = "Copiado!";
-    e.currentTarget.classList.add("is-done");
-    toast("Código copiado ✨");
-  });
   $(".js-vip").addEventListener("click", () => track("Contact", { content_name: "Grupo VIP via raspadinha" }));
 
   // Salvar o cupom como imagem
@@ -309,6 +316,6 @@
   }
 
   /* ---------- Início ---------- */
-  if (state.code && !state.sent) sendLead(); // reenvia se a internet falhou da última vez
+  if (state.code && !state.sent) { state.retry = true; sendLead(); } // reenvia se a internet falhou da última vez
   goTo(state.code ? (state.scratched ? 3 : 2) : 1);
 })();
