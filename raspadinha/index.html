@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raspadinha de Natal | Boutique de Aromas Jaraguá do Sul</title>
+<meta name="description" content="Raspe e ganhe um presente de Natal na Boutique de Aromas Jaraguá do Sul. Todo mundo ganha!">
+<meta property="og:title" content="Raspadinha de Natal · Boutique de Aromas Jaraguá do Sul">
+<meta property="og:description" content="Raspe e descubra o seu presente de Natal. Todo mundo ganha!">
+<meta property="og:image" content="assets/serum-maos.png">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<!-- ===== Barra de aviso ===== -->
+<div class="topbar">
+  <div class="topbar__track">
+    <span>🎄 <b>Raspadinha de Natal</b> · todo mundo ganha</span>
+    <span>📍 Boutique de Aromas <b>Jaraguá do Sul</b> · Centro</span>
+    <span>🎁 Raspe, descubra e retire o seu presente na loja</span>
+    <span>🎄 <b>Raspadinha de Natal</b> · todo mundo ganha</span>
+    <span>📍 Boutique de Aromas <b>Jaraguá do Sul</b> · Centro</span>
+    <span>🎁 Raspe, descubra e retire o seu presente na loja</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== Cabeçalho ===== -->
+  <header class="head">
+    <img class="head__logo" src="../assets/logo.png" alt="Boutique de Aromas" width="64" height="64">
+    <span class="pill"><i class="pill__dot"></i>Jaraguá do Sul · Natal 2026</span>
+    <h1>Raspe e ganhe um <em>presente de Natal</em></h1>
+    <p class="lead">Preencha seus dados, raspe a sua raspadinha e descubra o mimo que a <b>Boutique de Aromas</b> separou para você. <b>Todo mundo ganha!</b></p>
+  </header>
+
+  <!-- ===== Passos ===== -->
+  <ol class="steps" aria-label="Etapas">
+    <li class="step is-active" data-step="1"><span>1</span>Seus dados</li>
+    <li class="step" data-step="2"><span>2</span>Raspe</li>
+    <li class="step" data-step="3"><span>3</span>Seu cupom</li>
+  </ol>
+
+  <!-- ===== Palco ===== -->
+  <section class="stage">
+
+    <!-- Etapa 1: formulário -->
+    <div class="panel panel--form is-on" data-panel="1">
+      <div class="ticket-preview" aria-hidden="true">
+        <img class="spark spark--a" src="../assets/estrela.png" alt="">
+        <img class="spark spark--b" src="../assets/estrela.png" alt="">
+        <div class="ticket-preview__card">
+          <div class="foil foil--preview"><span>🔒</span><b>Sua raspadinha</b><small>libera em 10 segundos</small></div>
+        </div>
+      </div>
+
+      <form class="form js-form" novalidate>
+        <h2>Libere a sua raspadinha</h2>
+        <p class="form__sub">Leva só 10 segundos.</p>
+
+        <label class="field">
+          <span>Seu nome</span>
+          <input name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required maxlength="80">
+          <em class="field__err">Digite o seu nome.</em>
+        </label>
+
+        <label class="field">
+          <span>Seu WhatsApp</span>
+          <input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(47) 90000-0000" required maxlength="16">
+          <em class="field__err">Digite um WhatsApp válido com DDD.</em>
+        </label>
+
+        <!-- campo invisível contra robôs -->
+        <input class="hp" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="check">
+          <input name="aceite" type="checkbox" required>
+          <span>Aceito receber contato da Boutique de Aromas Jaraguá do Sul pelo WhatsApp sobre o meu presente e ofertas.</span>
+        </label>
+        <em class="field__err field__err--check">Marque para continuar.</em>
+
+        <button class="btn btn--gold js-submit" type="submit">
+          <span class="btn__label">Liberar minha raspadinha</span>
+          <span class="btn__spin" aria-hidden="true"></span>
+        </button>
+        <p class="form__safe">🔒 Seus dados ficam só com a loja. Nada de spam.</p>
+      </form>
+    </div>
+
+    <!-- Etapa 2: raspadinha -->
+    <div class="panel panel--scratch" data-panel="2" hidden>
+      <p class="scratch__hi">Prontinho, <b class="js-first-name">você</b>! ✨</p>
+      <h2>Raspe com o dedo ou o mouse</h2>
+
+      <div class="scratch js-scratch">
+        <div class="prize">
+          <img class="prize__img" src="assets/serum-maos.png" alt="">
+          <div class="prize__txt">
+            <small>Você ganhou</small>
+            <strong>Spa das mãos</strong>
+            <span>na Boutique de Aromas</span>
+          </div>
+        </div>
+        <canvas class="scratch__foil js-foil" aria-label="Área para raspar"></canvas>
+        <div class="scratch__hint js-hint" aria-hidden="true"><span>👆</span></div>
+      </div>
+
+      <div class="meter"><i class="js-meter"></i></div>
+      <button class="link-btn js-reveal-all" type="button">Revelar de uma vez</button>
+    </div>
+
+    <!-- Etapa 3: cupom -->
+    <div class="panel panel--coupon" data-panel="3" hidden>
+      <div class="won">
+        <span class="won__tag">🎉 Parabéns, <b class="js-first-name">você</b>!</span>
+        <h2>Você ganhou um <em>Spa das mãos</em></h2>
+        <p>Um momento de cuidado com as suas mãos, presencialmente na nossa loja.</p>
+      </div>
+
+      <div class="coupon js-coupon">
+        <div class="coupon__top">
+          <img src="../assets/logo.png" alt="" width="44" height="44">
+          <div><small>Cupom de Natal</small><b>Boutique de Aromas · Jaraguá do Sul</b></div>
+        </div>
+        <div class="coupon__prize">
+          <img src="assets/serum-maos.png" alt="">
+          <div><small>Prêmio</small><strong>Spa das mãos</strong><span class="js-coupon-name">—</span></div>
+        </div>
+        <div class="coupon__cut" aria-hidden="true"></div>
+        <div class="coupon__code">
+          <small>Código</small>
+          <strong class="js-code">NATAL-•••••</strong>
+          <button class="copy js-copy-code" type="button">Copiar</button>
+        </div>
+        <ul class="coupon__info">
+          <li>📍 Av. Mal. Deodoro da Fonseca, 51 · Centro · Jaraguá do Sul</li>
+          <li>🗓️ <span class="js-validade">Válido até 31/12/2026</span></li>
+          <li>💬 Nossa equipe vai te chamar no WhatsApp para combinar o melhor horário.</li>
+        </ul>
+      </div>
+
+      <div class="coupon__actions">
+        <button class="btn btn--ghost js-save" type="button">⬇️ Salvar cupom no celular</button>
+      </div>
+
+      <div class="vip">
+        <h3>Antes de ir: entre no <em>Grupo VIP</em></h3>
+        <p>Ofertas de Natal, cupons exclusivos e lançamentos chegam primeiro no grupo.</p>
+        <a class="btn btn--wa btn--pulse js-vip" href="#" target="_blank" rel="noopener">
+          <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+          Entrar no Grupo VIP
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Regras ===== -->
+  <details class="rules">
+    <summary>Regras da raspadinha</summary>
+    <ul>
+      <li>Promoção válida somente para a Boutique de Aromas Jaraguá do Sul (Av. Mal. Deodoro da Fonseca, 51 · Centro).</li>
+      <li>Um cupom por pessoa e por número de WhatsApp.</li>
+      <li>O Spa das mãos é realizado presencialmente na loja, mediante apresentação do cupom e agendamento com a equipe.</li>
+      <li class="js-validade-rule">Cupom válido até 31/12/2026. Não pode ser trocado por dinheiro.</li>
+    </ul>
+  </details>
+
+</main>
+
+<footer class="footer">© <span class="js-year">2026</span> Boutique de Aromas Jaraguá do Sul · unidade franqueada</footer>
+
+<canvas class="confetti" aria-hidden="true"></canvas>
+<div class="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol>
+</svg>
+
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
