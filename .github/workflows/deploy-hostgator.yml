@@ -1,0 +1,44 @@
+# Publica o site na HostGator (via FTP) a cada push na main.
+# Precisa dos secrets do repositório: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+# Opcional (Variables): FTP_DIR (padrão public_html/) e FTP_PROTOCOL (padrão ftps).
+# Enquanto os secrets não existirem, o envio é pulado sem dar erro.
+name: Deploy HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostgator
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - name: Secrets ausentes
+        if: env.HAS_FTP != 'true'
+        run: echo "::notice::Configure FTP_SERVER, FTP_USERNAME e FTP_PASSWORD em Settings > Secrets and variables > Actions para publicar na HostGator."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+
+      - name: Enviar arquivos por FTP
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            apps-script/**
+            *.zip
+            README*
