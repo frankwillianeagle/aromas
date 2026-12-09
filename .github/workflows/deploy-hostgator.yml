@@ -1,6 +1,6 @@
 # Publica o site na HostGator (via FTP) a cada push na main.
 # Precisa dos secrets do repositório: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
-# Opcional (Variables): FTP_DIR (padrão public_html/) e FTP_PROTOCOL (padrão ftps).
+# Opcional (Variables): FTP_DIR (padrão ./ = pasta da conta FTP) e FTP_PROTOCOL (padrão ftps).
 # Enquanto os secrets não existirem, o envio é pulado sem dar erro.
 name: Deploy HostGator
 
@@ -34,7 +34,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}
+          # A conta FTP "deploy" já abre dentro da public_html, então envia na raiz dela.
+          server-dir: ${{ vars.FTP_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
