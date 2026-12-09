@@ -37,3 +37,11 @@ Teste: abra a URL `/exec` no navegador. Deve aparecer `{"ok":true,"servico":"ras
 ## Se mudar o código depois
 
 Toda alteração no script precisa de **Implantar → Gerenciar implantações → editar (lápis) → Versão: Nova versão → Implantar**. Assim a URL continua a mesma.
+
+## Painel para a diretoria (aba "Painel")
+
+Já criado na planilha. Para recriar do zero (por exemplo, numa planilha nova): no Apps Script, escolha a função `criarPainel` e clique em Executar.
+
+- Por padrão mostra o mês atual. Para outro período, digite as datas nas células B4 (início) e D4 (fim).
+- Atualiza sozinho a cada lead novo e quando o time muda o Status, o Responsável etc. na aba "Leads Raspadinha".
+- Mostra: leads captados, funil por status, taxas de contato, agendamento e comparecimento, média por dia, melhor dia, e tabelas por campanha, origem, anúncio, mídia, responsável e dispositivo, com gráficos.
