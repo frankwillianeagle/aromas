@@ -75,7 +75,10 @@ function doPost(e) {
         limpar(d.pagina, 300), limpar(d.dispositivo, 20),
       ]);
       const linha = sh.getLastRow();
-      sh.getRange(linha, 4).setFormula(`=HYPERLINK("${link}","💬 Chamar")`); // setFormula usa sempre vírgula
+      // Link clicável (fórmula HYPERLINK não aceita textos longos como esse)
+      sh.getRange(linha, 4).setRichTextValue(
+        SpreadsheetApp.newRichTextValue().setText("💬 Chamar").setLinkUrl(link).build()
+      );
       sh.getRange(linha, 1).setNumberFormat("dd/MM/yyyy HH:mm");
       return json({ ok: true, duplicado: false, cupom: cupom });
     } finally {
